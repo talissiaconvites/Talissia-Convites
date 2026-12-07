@@ -60,7 +60,7 @@
         display:flex; flex-direction:column;
         --scroll-pt:12px; --scroll-pb:8px;
         --pergunta-fs:1.12rem; --pergunta-mt:8px;
-        --hero-mt:6px; --hero-w:min(68%,248px); --hero-h:102px; --coracao:34px;
+        --hero-mt:6px; --hero-w:min(88%,330px); --hero-h:182px; --coracao:46px;
         --nomes-mt:15px; --nome-pad:8px; --small-fs:.6rem; --nome-fs:1.45rem; --nome-fs-f:1.22rem; --ou-size:34px;
         --texto-fs:.86rem; --texto-mt:8px; --texto-lh:1.45;
         --infos-mt:10px; --infos-pad:8px; --valor-fs:1.05rem; --grande-fs:1.55rem;
@@ -82,7 +82,7 @@
         .story{
         --scroll-pt:8px; --scroll-pb:4px;
         --pergunta-fs:1rem; --pergunta-mt:2px;
-        --hero-mt:3px; --hero-w:min(58%,214px); --hero-h:82px; --coracao:30px;
+        --hero-mt:3px; --hero-w:min(82%,292px); --hero-h:150px; --coracao:40px;
         --nomes-mt:11px; --nome-pad:6px; --small-fs:.56rem; --nome-fs:1.28rem; --nome-fs-f:1.08rem; --ou-size:30px;
         --texto-fs:.8rem; --texto-mt:5px; --texto-lh:1.36;
         --infos-mt:7px; --infos-pad:6px; --valor-fs:.98rem; --grande-fs:1.34rem;
@@ -96,7 +96,7 @@
         .story{
         --scroll-pt:6px; --scroll-pb:2px;
         --pergunta-fs:.94rem; --pergunta-mt:0px;
-        --hero-mt:2px; --hero-w:min(50%,184px); --hero-h:64px; --coracao:27px;
+        --hero-mt:2px; --hero-w:min(74%,252px); --hero-h:120px; --coracao:36px;
         --nomes-mt:8px; --nome-pad:5px; --small-fs:.52rem; --nome-fs:1.12rem; --nome-fs-f:.98rem; --ou-size:27px;
         --texto-fs:.75rem; --texto-mt:4px; --texto-lh:1.3;
         --infos-mt:5px; --infos-pad:5px; --valor-fs:.92rem; --grande-fs:1.18rem;
@@ -109,7 +109,7 @@
       .story.compacto{
         --scroll-pt:8px; --scroll-pb:4px;
         --pergunta-fs:1rem; --pergunta-mt:2px;
-        --hero-mt:3px; --hero-w:min(58%,214px); --hero-h:82px; --coracao:30px;
+        --hero-mt:3px; --hero-w:min(82%,292px); --hero-h:150px; --coracao:40px;
         --nomes-mt:11px; --nome-pad:6px; --small-fs:.56rem; --nome-fs:1.28rem; --nome-fs-f:1.08rem; --ou-size:30px;
         --texto-fs:.8rem; --texto-mt:5px; --texto-lh:1.36;
         --infos-mt:7px; --infos-pad:6px; --valor-fs:.98rem; --grande-fs:1.34rem;
@@ -121,7 +121,7 @@
       .story.mini{
         --scroll-pt:6px; --scroll-pb:2px;
         --pergunta-fs:.94rem; --pergunta-mt:0px;
-        --hero-mt:2px; --hero-w:min(50%,184px); --hero-h:64px; --coracao:27px;
+        --hero-mt:2px; --hero-w:min(74%,252px); --hero-h:120px; --coracao:36px;
         --nomes-mt:8px; --nome-pad:5px; --small-fs:.52rem; --nome-fs:1.12rem; --nome-fs-f:.98rem; --ou-size:27px;
         --texto-fs:.75rem; --texto-mt:4px; --texto-lh:1.3;
         --infos-mt:5px; --infos-pad:5px; --valor-fs:.92rem; --grande-fs:1.18rem;
@@ -190,10 +190,10 @@
       .hero img{display:block; width:100%; height:var(--hero-h); object-fit:cover; object-position:center 36%; animation:respirar 7s ease-in-out infinite}
       @keyframes respirar{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
       .hero .coracao{
-        position:absolute; left:50%; bottom:-14px; transform:translateX(-50%);
+        position:absolute; left:50%; bottom:-19px; transform:translateX(-50%);
         width:var(--coracao); height:var(--coracao); border-radius:50%; background:var(--branco);
         border:1.5px solid rgba(184,145,63,.5); display:grid; place-items:center;
-        box-shadow:0 6px 14px rgba(109,84,58,.18); font-size:15px; z-index:3;
+        box-shadow:0 6px 14px rgba(109,84,58,.18); font-size:20px; z-index:3;
       }
 
       /* duelo de nomes */
@@ -398,17 +398,17 @@
       @media (prefers-reduced-motion: reduce){ .btn-abrir{animation:none} }
       /* ---------- música de fundo ---------- */
       .btn-musica{
-        position:absolute; top:18px; right:18px; z-index:15;
-        width:42px; height:42px; border-radius:50%; cursor:pointer;
+        position:absolute; top:16px; right:16px; z-index:15;
+        width:56px; height:56px; border-radius:50%; cursor:pointer;
         border:1.5px solid rgba(184,145,63,.5); background:rgba(255,253,249,.88);
         color:var(--dourado); display:grid; place-items:center;
         box-shadow:0 6px 16px rgba(109,84,58,.18); backdrop-filter:blur(4px);
         transition:opacity .2s ease, transform .15s ease;
       }
       .btn-musica:active{transform:scale(.94)}
-      .btn-musica .nota{width:19px; height:19px}
+      .btn-musica .nota{width:26px; height:26px}
       .btn-musica .barrinhas{
-        position:absolute; right:7px; bottom:7px; display:none; align-items:flex-end; gap:1.6px; height:8px;
+        position:absolute; right:10px; bottom:10px; display:none; align-items:flex-end; gap:1.6px; height:9px;
       }
       .btn-musica .barrinhas i{width:2.4px; background:var(--rosa-escuro); border-radius:2px; height:4px}
       .btn-musica.tocando .barrinhas{display:flex}
@@ -418,7 +418,7 @@
       @keyframes eq{0%,100%{height:3px}50%{height:8px}}
       .btn-musica.desligada{opacity:.55; color:var(--marrom-suave)}
       .btn-musica.desligada::after{
-        content:""; position:absolute; width:26px; height:1.8px; border-radius:2px;
+        content:""; position:absolute; width:34px; height:1.8px; border-radius:2px;
         background:var(--marrom-suave); transform:rotate(-45deg);
       }
       @media (prefers-reduced-motion: reduce){ .btn-musica.tocando .barrinhas i{animation:none} }
@@ -536,7 +536,7 @@
         <p class="sub">Sua presença é o maior presente! Mas, se quiser mimar o bebê, aqui vão algumas ideias com carinho:</p>
         <div class="fralda-aviso">
           <div class="emoji" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9c2.5 0 4.5-.9 5.5-2.5C10.5 5 11.2 4 12 4s1.5 1 2.5 2.5C15.5 8.1 17.5 9 20 9c0 5-1.5 9-3 11H7C5.5 18 4 14 4 9Z"/><path d="M9 13.5c1 .8 2 1.2 3 1.2s2-.4 3-1.2"/></svg></div>
-          <p><b>Pedido da mamãe:</b> traga <b>1 pacote de fralda tamanho M ou G</b> + <b>um mimo</b> desta listinha abaixo 💛</p>
+          <p>Traga <b>1 pacote de fralda tamanho M ou G</b> e mais <b>um mimo</b> da lista abaixo 💛</p>
         </div>
         <div class="presentes-lista">
           <div class="presente-item">
