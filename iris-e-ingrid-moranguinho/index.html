@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7a8c4">
+<title>Iris &amp; Ingrid — Moranguinho</title>
+<meta name="description" content="Você é nosso convidado especial! Dia 20/02/27, às 19 horas. Toque para abrir o convite.">
+<meta property="og:title" content="Iris &amp; Ingrid — Moranguinho 🍓">
+<meta property="og:description" content="Você é nosso convidado especial! Dia 20/02/27, às 19 horas. Toque para abrir o convite.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/iris-e-ingrid-moranguinho/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:#f7a8c4;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    font-family:"Baloo 2",system-ui,sans-serif;
+  }
+  .palco{
+    position:relative;
+    width:min(100vw, calc(100dvh * 941 / 1672));
+    aspect-ratio:941 / 1672;
+    max-height:100dvh;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(194,24,91,.30);
+    background:#fbd3e0;
+  }
+  .camada{position:absolute;inset:0}
+  .camada img{width:100%;height:100%;display:block;object-fit:cover}
+  #convite{opacity:0;pointer-events:none;transition:opacity .7s ease}
+  #convite.aberto{opacity:1;pointer-events:auto}
+  #envelope{cursor:pointer;transition:opacity .7s ease;z-index:3}
+  #envelope.aberto{opacity:0;pointer-events:none}
+  #envelope svg{position:absolute;inset:0;width:100%;height:100%}
+  #envelope text{
+    font-family:"Baloo 2",system-ui,sans-serif;
+    font-weight:800;
+    fill:#d81b60;
+    stroke:#fff;
+    stroke-width:7px;
+    paint-order:stroke;
+    letter-spacing:5px;
+  }
+  .area{
+    position:absolute;display:block;border-radius:999px;
+  }
+  .area:active{background:rgba(255,255,255,.18)}
+  #confirmar{left:21.5%;top:86.1%;width:57%;height:5.4%}
+  #local{left:11%;top:69.2%;width:78%;height:9.4%;border-radius:40px}
+</style>
+</head>
+<body>
+  <main class="palco">
+    <section class="camada" id="convite" aria-label="Convite Iris e Ingrid">
+      <img src="convite.jpg" alt="Convite Moranguinho: Iris, 9 anos, e Ingrid, 2 anos. Dia 20/02/27, às 19 horas, Salão de Festas Rodrigues, Rua Dom José Antônio do Couto, 29, Guaianases, São Paulo - SP.">
+      <a class="area" id="local" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o+de+Festas+Rodrigues%2C+R.+Dom+Jos%C3%A9+Ant%C3%B4nio+do+Couto%2C+29+-+Guaianases%2C+S%C3%A3o+Paulo+-+SP%2C+08452-270" target="_blank" rel="noopener" aria-label="Ver localização no mapa"></a>
+      <a class="area" id="confirmar" href="https://wa.me/5511962060059?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20da%20Iris%20%26%20Ingrid%20%F0%9F%8D%93" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    </section>
+
+    <section class="camada" id="envelope" role="button" tabindex="0" aria-label="Toque para abrir o convite">
+      <img src="envelope.jpg" alt="Envelope Moranguinho fechado com lacre de morango">
+      <svg viewBox="0 0 941 1672" aria-hidden="true">
+        <defs>
+          <path id="volta-lacre" d="M 470,803 a 132,132 0 1,1 -0.1,0"></path>
+        </defs>
+        <text font-size="40">
+          <textPath href="#volta-lacre" startOffset="0" textLength="818" lengthAdjust="spacingAndGlyphs">TOQUE PARA ABRIR • TOQUE PARA ABRIR •</textPath>
+        </text>
+      </svg>
+    </section>
+  </main>
+<script>
+  var envelope = document.getElementById('envelope');
+  var convite = document.getElementById('convite');
+  function abrir(){
+    envelope.classList.add('aberto');
+    convite.classList.add('aberto');
+  }
+  envelope.addEventListener('click', abrir);
+  envelope.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrir(); }
+  });
+</script>
+</body>
+</html>
