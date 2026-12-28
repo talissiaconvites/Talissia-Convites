@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora — 1 ano</title>
+<meta name="description" content="Venha celebrar comigo este dia tão especial! 13/02, das 19:00 às 22:00.">
+<meta property="og:title" content="Aurora — 1 ano">
+<meta property="og:description" content="Venha celebrar comigo este dia tão especial! 13/02, das 19:00 às 22:00.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/aurora-1-ano-castelo/referencia.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Cormorant Garamond",serif;
+    background:#f9c6dc;
+    display:flex;justify-content:center;
+    overflow:hidden;
+  }
+  .convite{
+    position:relative;
+    width:min(100vw,430px);
+    height:100dvh;
+    min-height:560px;
+    background:url("fundo.jpg") center top/cover no-repeat;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(194,24,91,.25);
+  }
+  .conteudo{
+    position:relative;z-index:2;
+    height:100%;
+    display:flex;flex-direction:column;align-items:center;
+    padding:24.5dvh 4.5% 3.2dvh;
+  }
+  .placa{
+    width:min(97%,408px);
+    filter:drop-shadow(0 6px 14px rgba(194,24,91,.22));
+    animation:surgir .9s ease both;
+  }
+  .frase{
+    margin-top:.4dvh;
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(29px,8.6vw,38px);
+    line-height:1.02;
+    text-align:center;
+    color:#c2185b;
+    text-shadow:0 1px 0 rgba(255,255,255,.85),0 3px 12px rgba(255,255,255,.65);
+    animation:surgir .9s .15s ease both;
+  }
+  .dados{
+    margin-top:1.6dvh;
+    width:100%;
+    display:grid;grid-template-columns:1fr 1fr;gap:3.2%;
+    animation:surgir .9s .3s ease both;
+  }
+  .cartao{
+    background:linear-gradient(180deg,rgba(255,250,244,.96),rgba(255,238,240,.94));
+    border:2px solid #d9a441;
+    outline:1px solid rgba(255,255,255,.9);
+    outline-offset:-5px;
+    border-radius:22px;
+    padding:1.1dvh 4px 1.3dvh;
+    text-align:center;
+    box-shadow:0 5px 16px rgba(194,24,91,.16),inset 0 0 0 1px rgba(217,164,65,.35);
+  }
+  .cartao .rotulo{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(23px,6.4vw,28px);
+    line-height:1;color:#c2185b;
+  }
+  .cartao svg{width:20px;height:20px;stroke:#c9962e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cartao .valor{
+    margin-top:.2dvh;
+    font-size:clamp(24px,7vw,31px);
+    font-weight:700;line-height:1.05;color:#c2185b;letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .botoes{
+    margin-top:auto;
+    width:100%;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    animation:surgir .9s .45s ease both;
+  }
+  .botao{
+    width:32.5%;
+    background:none;border:none;cursor:pointer;padding:0;
+    transition:transform .18s ease;
+  }
+  .botao img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(194,24,91,.25))}
+  .botao:active{transform:scale(.95)}
+  .brilho{
+    position:absolute;z-index:1;color:#fff3c4;pointer-events:none;
+    text-shadow:0 0 10px #ffd54f,0 0 22px rgba(255,213,79,.8);
+    animation:piscar 2.6s ease-in-out infinite;
+  }
+  @keyframes piscar{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+  @keyframes surgir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .fundo-modal{
+    position:fixed;inset:0;z-index:10;
+    background:rgba(120,20,70,.38);backdrop-filter:blur(3px);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .fundo-modal.aberto{display:flex}
+  .folha{
+    width:min(100vw,430px);
+    background:linear-gradient(180deg,#fffaf4,#ffeef4);
+    border:2px solid #d9a441;border-bottom:none;
+    border-radius:28px 28px 0 0;
+    padding:26px 28px calc(30px + env(safe-area-inset-bottom));
+    text-align:center;
+    box-shadow:0 -10px 34px rgba(120,20,70,.3);
+    animation:subir .32s ease both;
+  }
+  @keyframes subir{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .folha h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;line-height:1.1;color:#c2185b}
+  .folha p{margin-top:8px;font-size:21px;font-weight:600;line-height:1.25;color:#7a3b57}
+  .fechar{
+    margin-top:18px;border:none;cursor:pointer;
+    background:linear-gradient(180deg,#f06292,#d81b60);color:#fff;
+    font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:700;
+    padding:9px 34px;border-radius:999px;
+    box-shadow:0 5px 14px rgba(216,27,96,.35);
+  }
+  .abertura{
+    position:absolute;inset:0;z-index:20;cursor:pointer;
+    background:#f9c6dc;transition:opacity .9s ease;
+  }
+  .abertura video{width:100%;height:100%;object-fit:cover;display:block}
+  .abertura .toque{
+    position:absolute;left:0;right:0;bottom:9dvh;text-align:center;
+    font-family:"Great Vibes",cursive;font-size:clamp(36px,10vw,46px);color:#fff;
+    text-shadow:0 2px 14px rgba(160,20,90,.65),0 0 26px rgba(255,213,79,.55);
+    animation:pulsar 1.8s ease-in-out infinite;pointer-events:none;
+  }
+  .abertura .toque small{
+    display:block;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;margin-top:2px;
+  }
+  @keyframes pulsar{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.05);opacity:1}}
+  .abertura.tocando .toque{display:none}
+  .abertura.sumindo{opacity:0;pointer-events:none}
+  .som{
+    position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:15;
+    width:44px;height:44px;border-radius:50%;cursor:pointer;
+    border:2px solid #d9a441;background:rgba(255,250,244,.88);color:#c2185b;
+    font-size:20px;line-height:1;box-shadow:0 4px 12px rgba(194,24,91,.25);
+    display:none;align-items:center;justify-content:center;
+  }
+  .som.visivel{display:flex}
+  @media (max-height:680px){
+    .conteudo{padding-top:21dvh}
+    .frase{font-size:clamp(25px,7.6vw,32px)}
+    .botao{width:29%}
+    .botoes{justify-content:center;gap:2%}
+  }
+</style>
+</head>
+<body>
+<main class="convite" aria-label="Convite de 1 ano da Aurora">
+  <span class="brilho" style="top:31%;left:7%;font-size:20px">✦</span>
+  <span class="brilho" style="top:38%;right:8%;font-size:16px;animation-delay:.7s">✦</span>
+  <span class="brilho" style="top:56%;left:5%;font-size:15px;animation-delay:1.3s">✦</span>
+  <span class="brilho" style="top:63%;right:6%;font-size:19px;animation-delay:1.9s">✦</span>
+
+  <div class="conteudo">
+    <img class="placa" src="placa-aurora.png" alt="Aurora, 1 ano">
+
+    <p class="frase">Venha celebrar comigo<br>este dia tão especial!</p>
+
+    <section class="dados" aria-label="Data e horário da festa">
+      <div class="cartao">
+        <div class="rotulo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Data
+        </div>
+        <div class="valor">13/02</div>
+      </div>
+      <div class="cartao">
+        <div class="rotulo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Hora
+        </div>
+        <div class="valor">19:00 às 22:00</div>
+      </div>
+    </section>
+
+    <nav class="botoes" aria-label="Ações do convite">
+      <button class="botao" type="button" data-acao="confirmacao" aria-label="Confirmação de presença">
+        <img src="botao-confirmacao.png" alt="">
+      </button>
+      <button class="botao" type="button" data-acao="localizacao" aria-label="Localização">
+        <img src="botao-localizacao.png" alt="">
+      </button>
+      <button class="botao" type="button" data-acao="presentes" aria-label="Sugestões de presente">
+        <img src="botao-presentes.png" alt="">
+      </button>
+    </nav>
+  </div>
+
+  <button class="som" id="botao-som" type="button" aria-label="Pausar ou retomar a música">♪</button>
+
+  <div class="abertura" id="abertura" role="button" aria-label="Toque para abrir o convite">
+    <video id="video-abertura" src="abertura.mp4" poster="abertura-poster.jpg" muted playsinline preload="auto"></video>
+    <div class="toque">Toque para abrir<small>Aurora · 1 ano</small></div>
+  </div>
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+</main>
+
+<div class="fundo-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="folha">
+    <h2 id="modal-titulo"></h2>
+    <p id="modal-texto"></p>
+    <button class="fechar" type="button" id="modal-fechar">Voltar ao convite</button>
+  </div>
+</div>
+
+<script>
+  const CONFIG = {
+    confirmacao: "https://wa.me/5521965375363?text=Oi%2C%20passando%20para%20confirmar%20a%20minha%20presen%C3%A7a.",
+    localizacao: "https://maps.app.goo.gl/iRMuZ3wHm35fnSj29",
+    presentes: ["Calçado: 17/18", "Roupa: tamanho 1 ano", "Brinquedos"]
+  };
+
+  const modal = document.getElementById("modal");
+  const titulo = document.getElementById("modal-titulo");
+  const texto = document.getElementById("modal-texto");
+
+  function abrir(t, p){ titulo.textContent = t; texto.innerHTML = p; modal.classList.add("aberto"); }
+  function fechar(){ modal.classList.remove("aberto"); }
+
+  document.querySelectorAll(".botao").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const acao = btn.dataset.acao;
+      if (acao === "confirmacao") {
+        window.open(CONFIG.confirmacao, "_blank");
+      } else if (acao === "localizacao") {
+        window.open(CONFIG.localizacao, "_blank");
+      } else if (acao === "presentes") {
+        abrir("Sugestões de Presente", CONFIG.presentes.join("<br>"));
+      }
+    });
+  });
+
+  // Abertura: toque inicia o vídeo do castelo junto com a música;
+  // ao terminar (ou tocar de novo), revela o convite e a música continua.
+  const abertura = document.getElementById("abertura");
+  const video = document.getElementById("video-abertura");
+  const musica = document.getElementById("musica");
+  const botaoSom = document.getElementById("botao-som");
+  let abriu = false;
+
+  function revelar(){
+    if (abriu) return;
+    abriu = true;
+    abertura.classList.add("sumindo");
+    botaoSom.classList.add("visivel");
+    setTimeout(function(){ abertura.remove(); }, 1000);
+  }
+
+  abertura.addEventListener("click", function(){
+    if (!abertura.classList.contains("tocando")) {
+      abertura.classList.add("tocando");
+      musica.volume = 0.85;
+      musica.play().catch(function(){});
+      video.play().catch(revelar);
+    } else {
+      revelar();
+    }
+  });
+  video.addEventListener("ended", revelar);
+  video.addEventListener("error", revelar);
+
+  botaoSom.addEventListener("click", function(){
+    if (musica.paused) { musica.play().catch(function(){}); botaoSom.textContent = "♪"; }
+    else { musica.pause(); botaoSom.textContent = "✕"; }
+  });
+
+  document.getElementById("modal-fechar").addEventListener("click", fechar);
+  modal.addEventListener("click", function(e){ if (e.target === modal) fechar(); });
+</script>
+</body>
+</html>
