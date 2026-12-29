@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -34,59 +34,211 @@
     background:#fbd3e0;
   }
   .camada{position:absolute;inset:0}
-  .camada img{width:100%;height:100%;display:block;object-fit:cover}
-  #convite{opacity:0;pointer-events:none;transition:opacity .7s ease}
-  #convite.aberto{opacity:1;pointer-events:auto}
-  #envelope{cursor:pointer;transition:opacity .7s ease;z-index:3}
-  #envelope.aberto{opacity:0;pointer-events:none}
-  #envelope svg{position:absolute;inset:0;width:100%;height:100%}
-  #envelope text{
-    font-family:"Baloo 2",system-ui,sans-serif;
-    font-weight:800;
-    fill:#d81b60;
-    stroke:#fff;
-    stroke-width:7px;
-    paint-order:stroke;
-    letter-spacing:5px;
+  .camada img,.camada video{width:100%;height:100%;display:block;object-fit:cover}
+
+  /* convite surge materializando do fim do vídeo */
+  #convite{opacity:0;pointer-events:none;transform:scale(1.06);filter:blur(14px) brightness(1.35)}
+  #convite.materializando{
+    transition:opacity 1.6s ease, transform 1.6s ease, filter 1.6s ease;
+    opacity:1;transform:scale(1);filter:blur(0) brightness(1);
   }
-  .area{
-    position:absolute;display:block;border-radius:999px;
+  #convite.aberto{pointer-events:auto}
+  #brilho{
+    position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 62%, rgba(255,236,170,.95), rgba(255,183,213,.55) 42%, rgba(255,183,213,0) 72%);
   }
-  .area:active{background:rgba(255,255,255,.18)}
-  #confirmar{left:21.5%;top:86.1%;width:57%;height:5.4%}
-  #local{left:11%;top:69.2%;width:78%;height:9.4%;border-radius:40px}
+  #brilho.materializando{animation:materializar 1.8s ease both}
+  @keyframes materializar{
+    0%{opacity:0}
+    35%{opacity:1}
+    100%{opacity:0}
+  }
+
+  #abertura{z-index:3;cursor:pointer;transition:opacity 1.2s ease}
+  #abertura.saindo{opacity:0;pointer-events:none}
+  #toque{
+    position:absolute;left:50%;bottom:7%;transform:translateX(-50%);
+    background:rgba(216,27,96,.92);color:#fff;
+    font-weight:800;font-size:clamp(18px,5.4vw,24px);letter-spacing:.04em;
+    padding:.55em 1.3em;border-radius:999px;white-space:nowrap;
+    box-shadow:0 8px 24px rgba(194,24,91,.45), inset 0 2px 0 rgba(255,255,255,.45);
+    animation:pulsar 1.6s ease-in-out infinite;
+  }
+  @keyframes pulsar{
+    0%,100%{transform:translateX(-50%) scale(1)}
+    50%{transform:translateX(-50%) scale(1.06)}
+  }
+  #abertura.tocando #toque{display:none}
+
+  .area{position:absolute;display:block;border-radius:999px}
+  .area:active{background:rgba(255,255,255,.20)}
+  #local{left:6.5%;top:74.3%;width:42.5%;height:6.4%}
+  #presentes{left:51%;top:74.3%;width:42.5%;height:6.4%}
+  #confirmar{left:24%;top:82.4%;width:62%;height:6.6%}
+
+  /* página de presentes */
+  #folha{
+    position:absolute;inset:0;z-index:5;
+    display:flex;align-items:center;justify-content:center;
+    padding:6%;
+    background:rgba(247,168,196,.55);
+    opacity:0;pointer-events:none;transition:opacity .45s ease;
+  }
+  #folha.aberta{opacity:1;pointer-events:auto}
+  .cartao{
+    width:100%;max-height:92%;overflow:auto;
+    background:linear-gradient(180deg,#fff5f8,#fde3ee);
+    border:3px solid #f48fb1;border-radius:34px;
+    padding:7% 7% 6%;
+    text-align:center;color:#c2185b;
+    box-shadow:0 18px 44px rgba(194,24,91,.35);
+    transform:translateY(18px) scale(.97);transition:transform .45s ease;
+  }
+  #folha.aberta .cartao{transform:none}
+  .cartao h2{font-size:clamp(26px,7.6vw,36px);font-weight:800;line-height:1.1;color:#d81b60}
+  .cartao .sub{font-size:clamp(15px,4.4vw,19px);font-weight:600;color:#e5639a;margin:.3em 0 1em}
+  .menina{
+    background:#fff;border:2px solid #f8bbd0;border-radius:24px;
+    padding:5% 6%;margin:0 0 4.5%;
+    box-shadow:0 6px 16px rgba(216,27,96,.10);
+  }
+  .menina h3{font-size:clamp(22px,6.6vw,30px);font-weight:800;color:#d81b60;line-height:1.1}
+  .menina p{font-size:clamp(17px,5vw,22px);font-weight:700;color:#ad1457;line-height:1.45}
+  .menina .rotulo{color:#e5639a;font-weight:600}
+  #voltar{
+    margin-top:2%;
+    background:linear-gradient(180deg,#f06292,#d81b60);color:#fff;border:none;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:clamp(17px,5vw,21px);
+    padding:.6em 1.6em;border-radius:999px;
+    box-shadow:0 8px 20px rgba(216,27,96,.40), inset 0 2px 0 rgba(255,255,255,.45);
+  }
+
+  #som{
+    position:absolute;right:4%;top:3.2%;z-index:6;
+    width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
+    background:rgba(216,27,96,.88);color:#fff;cursor:pointer;
+    display:none;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(194,24,91,.40);
+  }
+  #som.visivel{display:flex}
+  #som svg{width:24px;height:24px;fill:#fff}
+  #som .mudo{display:none}
+  #som.silenciado .alto{display:none}
+  #som.silenciado .mudo{display:block}
 </style>
 </head>
 <body>
   <main class="palco">
     <section class="camada" id="convite" aria-label="Convite Iris e Ingrid">
-      <img src="convite.jpg" alt="Convite Moranguinho: Iris, 9 anos, e Ingrid, 2 anos. Dia 20/02/27, às 19 horas, Salão de Festas Rodrigues, Rua Dom José Antônio do Couto, 29, Guaianases, São Paulo - SP.">
-      <a class="area" id="local" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o+de+Festas+Rodrigues%2C+R.+Dom+Jos%C3%A9+Ant%C3%B4nio+do+Couto%2C+29+-+Guaianases%2C+S%C3%A3o+Paulo+-+SP%2C+08452-270" target="_blank" rel="noopener" aria-label="Ver localização no mapa"></a>
+      <img src="convite.jpg?v=4" alt="Convite Moranguinho: Iris, 9 anos, e Ingrid, 2 anos. Dia 20/02/27, às 19 horas.">
+      <a class="area" id="local" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%A3o+de+Festas+Rodrigues%2C+R.+Dom+Jos%C3%A9+Ant%C3%B4nio+do+Couto%2C+29+-+Guaianases%2C+S%C3%A3o+Paulo+-+SP%2C+08452-270" target="_blank" rel="noopener" aria-label="Localização da festa"></a>
+      <a class="area" id="presentes" href="#" aria-label="Sugestões de presente"></a>
       <a class="area" id="confirmar" href="https://wa.me/5511962060059?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20da%20Iris%20%26%20Ingrid%20%F0%9F%8D%93" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
     </section>
 
-    <section class="camada" id="envelope" role="button" tabindex="0" aria-label="Toque para abrir o convite">
-      <img src="envelope.jpg" alt="Envelope Moranguinho fechado com lacre de morango">
-      <svg viewBox="0 0 941 1672" aria-hidden="true">
-        <defs>
-          <path id="volta-lacre" d="M 322,986 a 155,155 0 0,0 296,0"></path>
-        </defs>
-        <text font-size="46">
-          <textPath href="#volta-lacre" startOffset="0" textLength="372" lengthAdjust="spacingAndGlyphs">TOQUE PARA ABRIR</textPath>
-        </text>
-      </svg>
+    <div id="brilho" aria-hidden="true"></div>
+
+    <section class="camada" id="abertura" role="button" tabindex="0" aria-label="Toque para abrir o convite">
+      <video id="video" src="abertura.mp4" poster="abertura-poster.jpg" playsinline preload="auto" muted></video>
+      <div id="toque">🍓 Toque para abrir 🍓</div>
     </section>
+
+    <section id="folha" aria-label="Sugestões de presente">
+      <div class="cartao">
+        <h2>🎁 Sugestões de Presente</h2>
+        <p class="sub">Para ajudar na escolha do presentinho 🍓</p>
+        <div class="menina">
+          <h3>Iris — 9 anos</h3>
+          <p><span class="rotulo">Calçado:</span> número 32</p>
+          <p><span class="rotulo">Roupa:</span> tamanho 10</p>
+        </div>
+        <div class="menina">
+          <h3>Ingrid — 2 anos</h3>
+          <p><span class="rotulo">Calçado:</span> número 22</p>
+          <p><span class="rotulo">Roupa:</span> tamanho 4</p>
+        </div>
+        <button id="voltar" type="button">Voltar ao convite</button>
+      </div>
+    </section>
+
+    <button id="som" type="button" aria-label="Ligar ou desligar a música">
+      <svg class="alto" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+      <svg class="mudo" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
+    </button>
   </main>
+
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
 <script>
-  var envelope = document.getElementById('envelope');
+  var abertura = document.getElementById('abertura');
+  var video = document.getElementById('video');
+  var musica = document.getElementById('musica');
   var convite = document.getElementById('convite');
-  function abrir(){
-    envelope.classList.add('aberto');
-    convite.classList.add('aberto');
+  var brilho = document.getElementById('brilho');
+  var folha = document.getElementById('folha');
+  var som = document.getElementById('som');
+  var comecou = false;
+  var materializou = false;
+
+  function materializar(){
+    if(materializou) return;
+    materializou = true;
+    brilho.classList.add('materializando');
+    convite.classList.add('materializando');
+    setTimeout(function(){
+      abertura.classList.add('saindo');
+      convite.classList.add('aberto');
+    }, 650);
+    setTimeout(function(){ video.pause(); }, 1900);
   }
-  envelope.addEventListener('click', abrir);
-  envelope.addEventListener('keydown', function(e){
+
+  function abrir(){
+    if(comecou) return;
+    comecou = true;
+    abertura.classList.add('tocando');
+    som.classList.add('visivel');
+    /* música e vídeo começam juntos, no primeiro segundo */
+    musica.currentTime = 0;
+    video.currentTime = 0;
+    var pMusica = musica.play();
+    var pVideo = video.play();
+    if(pMusica && pMusica.catch) pMusica.catch(function(){});
+    if(pVideo && pVideo.catch) pVideo.catch(function(){ materializar(); });
+    /* materializa o convite no finalzinho do vídeo */
+    var vigia = setInterval(function(){
+      if(video.duration && video.currentTime >= video.duration - 1.5){
+        clearInterval(vigia);
+        materializar();
+      }
+    }, 120);
+    setTimeout(materializar, 11500); /* segurança */
+  }
+
+  video.addEventListener('ended', materializar);
+  abertura.addEventListener('click', abrir);
+  abertura.addEventListener('keydown', function(e){
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrir(); }
+  });
+
+  document.getElementById('presentes').addEventListener('click', function(e){
+    e.preventDefault();
+    folha.classList.add('aberta');
+  });
+  document.getElementById('voltar').addEventListener('click', function(){
+    folha.classList.remove('aberta');
+  });
+  folha.addEventListener('click', function(e){
+    if(e.target === folha) folha.classList.remove('aberta');
+  });
+
+  som.addEventListener('click', function(){
+    if(musica.paused){
+      musica.play();
+      som.classList.remove('silenciado');
+    }else{
+      musica.pause();
+      som.classList.add('silenciado');
+    }
   });
 </script>
 </body>
