@@ -12,20 +12,63 @@
 <meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/cristiane-50-anos/capa.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{background:#f7a8c4;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .palco{position:relative;width:min(100vw,calc(100dvh * 941 / 1672));aspect-ratio:941/1672;max-height:100dvh;overflow:hidden;box-shadow:0 0 40px rgba(194,24,91,.30);background:#fbd3e0}
-  .palco img{width:100%;height:100%;display:block;object-fit:cover}
+  .camada{position:absolute;inset:0}
+  .camada img{width:100%;height:100%;display:block;object-fit:cover}
+  #convite{opacity:0;pointer-events:none;transition:opacity .7s ease}
+  #convite.aberto{opacity:1;pointer-events:auto}
+  #envelope{z-index:3;cursor:pointer;transition:opacity .7s ease}
+  #envelope.aberto{opacity:0;pointer-events:none}
+  #envelope svg{position:absolute;inset:0;width:100%;height:100%}
+  #envelope text{
+    font-family:"Great Vibes",cursive;
+    fill:#fff;
+    stroke:rgba(194,24,91,.55);
+    stroke-width:5px;
+    paint-order:stroke;
+    filter:drop-shadow(0 3px 8px rgba(150,10,70,.55));
+  }
   #confirmar{position:absolute;left:18%;top:83.4%;width:64%;height:10%;display:block;border-radius:999px}
   #confirmar:active{background:rgba(255,255,255,.20)}
 </style>
 </head>
 <body>
   <main class="palco">
-    <img src="convite.jpg" alt="Convite Cristiane 50 Anos. 20/03/2027, às 12h, Sítio da Pedra, Catete.">
-    <a id="confirmar" href="https://wa.me/5522992638024?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20nos%2050%20anos%20da%20Cristiane%20%F0%9F%A6%8B" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    <section class="camada" id="convite" aria-label="Convite Cristiane 50 Anos">
+      <img src="convite.jpg" alt="Convite Cristiane 50 Anos. 20/03/2027, às 12h, Sítio da Pedra, Catete.">
+      <a id="confirmar" href="https://wa.me/5522992638024?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20nos%2050%20anos%20da%20Cristiane%20%F0%9F%A6%8B" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    </section>
+
+    <section class="camada" id="envelope" role="button" tabindex="0" aria-label="Toque para abrir o convite">
+      <img src="envelope.jpg" alt="Envelope pink e laranja com lacre dourado da letra C, coroa e borboletas">
+      <svg viewBox="0 0 941 1672" aria-hidden="true">
+        <defs>
+          <path id="volta-lacre" d="M 205,985 a 290,290 0 0,0 531,0"></path>
+        </defs>
+        <text font-size="84">
+          <textPath href="#volta-lacre" startOffset="50%" text-anchor="middle">Toque para abrir</textPath>
+        </text>
+      </svg>
+    </section>
   </main>
+<script>
+  var envelope=document.getElementById('envelope');
+  var convite=document.getElementById('convite');
+  function abrir(){
+    envelope.classList.add('aberto');
+    convite.classList.add('aberto');
+  }
+  envelope.addEventListener('click',abrir);
+  envelope.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir();}
+  });
+</script>
 </body>
 </html>
