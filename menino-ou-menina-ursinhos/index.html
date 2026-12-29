@@ -9,7 +9,7 @@
 <meta property="og:title" content="Menino ou Menina?">
 <meta property="og:description" content="Vamos descobrir quem eu sou? Dia 30/01/27, a partir das 14:00. Toque para abrir.">
 <meta property="og:url" content="https://talissiaconvites.github.io/Talissia-Convites/menino-ou-menina-ursinhos/">
-<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/menino-ou-menina-ursinhos/capa.jpg?v=15">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/menino-ou-menina-ursinhos/capa.jpg?v=16">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>
@@ -18,8 +18,7 @@
   #palco { position:relative; height:100dvh; width:min(100vw, calc(100dvh * 941 / 1672)); margin:0 auto; background:#f7ead2; overflow:hidden; box-shadow:0 0 40px rgba(150,110,50,.25); }
   .tela { position:absolute; inset:0; width:100%; height:100%; }
   .tela img, .tela video { width:100%; height:100%; object-fit:cover; display:block; }
-  #foto { cursor:pointer; z-index:3; }
-  #videoTela { z-index:2; visibility:hidden; background:#fff; }
+  #videoTela { z-index:2; background:#fff; cursor:pointer; }
   #convite { z-index:1; opacity:0; transition:opacity 1.2s ease; }
   #convite.mostrar { opacity:1; }
   #branco { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:4; transition:opacity 1s ease; }
@@ -33,14 +32,14 @@
   #som { position:absolute; top:2.2%; right:4%; z-index:8; display:none; width:42px; height:42px; border-radius:50%;
     background:rgba(255,250,240,.8); border:1px solid rgba(176,132,52,.55); color:#8a6420; font-size:19px; cursor:pointer; backdrop-filter:blur(3px); }
   #presentes { position:absolute; inset:0; z-index:7; display:none; align-items:center; justify-content:center;
-    background-image:linear-gradient(rgba(250,240,220,.86),rgba(246,229,201,.93)), url('envelope.jpg?v=15');
+    background-image:linear-gradient(rgba(250,240,220,.86),rgba(246,229,201,.93)), url('envelope.jpg?v=16');
     background-size:cover; background-position:center; padding:7%; }
   #presentes .cartao { position:relative; background:rgba(255,251,243,.94); border:1.5px solid #cfa856;
     border-radius:170px 170px 34px 34px; padding:11% 9% 10%; text-align:center; color:#8a6420;
     width:100%; box-shadow:0 18px 45px rgba(150,110,50,.28); }
   #presentes .ursinho { width:112px; height:112px; margin:0 auto 16px; border-radius:50%;
     border:2.5px solid #cfa856; box-shadow:0 0 0 5px rgba(255,251,243,.9), 0 8px 20px rgba(150,110,50,.25);
-    background-image:url('convite.jpg?v=15'); background-size:255%; background-position:50% 7%; }
+    background-image:url('convite.jpg?v=16'); background-size:255%; background-position:50% 7%; }
   #presentes .rotulo { font-size:13px; letter-spacing:4px; text-transform:uppercase; color:#cfa856; margin-bottom:6px; }
   #presentes h2 { font-size:clamp(30px,8vw,42px); font-weight:normal; font-style:italic; line-height:1.15; margin-bottom:14px; }
   #presentes .divisor { height:1px; margin:0 14% 26px;
@@ -57,7 +56,7 @@
 <body>
 <div id="palco">
   <div class="tela" id="convite">
-    <img src="convite.jpg?v=15" alt="Convite Menino ou Menina, dia 30/01/27 a partir das 14:00">
+    <img src="convite.jpg?v=16" alt="Convite Menino ou Menina, dia 30/01/27 a partir das 14:00">
     <a class="botao-arte" id="btnConfirmar" aria-label="Confirmação de presença" target="_blank" rel="noopener"
        href="https://wa.me/5515991654083?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20no%20ch%C3%A1%20revela%C3%A7%C3%A3o"></a>
     <a class="botao-arte" id="btnLocal" aria-label="Localização" target="_blank" rel="noopener"
@@ -66,11 +65,7 @@
   </div>
 
   <div class="tela" id="videoTela">
-    <video id="video" src="abertura.mp4?v=15" poster="envelope.jpg?v=15" playsinline preload="auto"></video>
-  </div>
-
-  <div class="tela" id="foto" role="button" aria-label="Clique para abrir">
-    <img src="envelope.jpg?v=15" alt="Envelope com ursinhos. Clique para abrir.">
+    <video id="video" src="abertura.mp4?v=16" playsinline preload="auto"></video>
   </div>
 
   <div id="branco"></div>
@@ -94,7 +89,6 @@
 </div>
 
 <script>
-  const foto = document.getElementById('foto');
   const videoTela = document.getElementById('videoTela');
   const video = document.getElementById('video');
   const convite = document.getElementById('convite');
@@ -102,7 +96,7 @@
   const musica = document.getElementById('musica');
   const pular = document.getElementById('pular');
   const som = document.getElementById('som');
-  let aberto = false, mutado = false;
+  let aberto = false, mutado = false, comecou = false;
 
   function mostrarConvite() {
     if (aberto) return;
@@ -121,9 +115,9 @@
     }, 650);
   }
 
-  foto.addEventListener('click', () => {
-    foto.style.display = 'none';
-    videoTela.style.visibility = 'visible';
+  function comecar() {
+    if (comecou) return;
+    comecou = true;
     som.style.display = 'block';
     // libera a música para tocar quando o convite oficial aparecer
     musica.muted = true;
@@ -131,6 +125,12 @@
     video.muted = mutado;
     video.play().catch(() => { video.muted = true; video.play().catch(mostrarConvite); });
     setTimeout(() => { if (!aberto) pular.style.display = 'block'; }, 4000);
+  }
+  videoTela.addEventListener('click', comecar);
+  window.addEventListener('load', () => {
+    video.play().then(() => { comecou = true; som.style.display = 'block';
+      setTimeout(() => { if (!aberto) pular.style.display = 'block'; }, 4000);
+    }).catch(() => { comecou = false; });
   });
 
   video.addEventListener('ended', mostrarConvite);
