@@ -94,6 +94,7 @@ envelope.addEventListener('click',()=>{
   const p=abertura.play();
   if(p)p.catch(mostrarConvite);
 });
+abertura.addEventListener('timeupdate',()=>{if(abertura.currentTime>=3.4)botoes.style.display='block';});
 abertura.addEventListener('ended',mostrarConvite);
 abertura.addEventListener('error',mostrarConvite);
 som.addEventListener('click',()=>{
