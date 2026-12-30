@@ -25,7 +25,8 @@
   .camada.visivel{opacity:1}
   .camada.ativa{pointer-events:auto}
   #envelope{z-index:5;transition:none}
-  #video-completo{z-index:4;opacity:1}
+  #video-completo{z-index:4}
+  #video-completo.saindo{opacity:0;pointer-events:none}
   #convite{z-index:1}
   #toque{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);color:#f3d894;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,6.4vw,32px);font-weight:600;letter-spacing:.06em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.85);pointer-events:none;animation:pulsar 1.8s ease-in-out infinite}
   @keyframes pulsar{0%,100%{opacity:.82}50%{opacity:1}}
@@ -181,10 +182,12 @@
     if(terminou) return;
     terminou = true;
     convite.classList.add('visivel','ativa');
+    camadaVideo.classList.add('saindo');
+    camadaVideo.classList.remove('visivel');
     setTimeout(function(){
-      camadaVideo.classList.remove('visivel');
+      camadaVideo.style.display = 'none';
       abertura.pause();
-    }, 950);
+    }, 1000);
   }
   abertura.addEventListener('ended', paraConvite);
 
