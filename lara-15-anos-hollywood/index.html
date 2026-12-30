@@ -66,7 +66,7 @@
     <img src="convite.jpg?v=1" alt="Lara, você está convidado! 15 anos, 30 de janeiro de 2027, 19h30, Salão VIP.">
     <a class="area" id="btn-local" href="https://maps.app.goo.gl/bPC4eeqq3PPC1dSE9?g_st=ac" target="_blank" rel="noopener" aria-label="Localização da festa"></a>
     <a class="area" id="btn-dress" href="#" aria-label="Dress code"></a>
-    <a class="area" id="btn-confirmar" href="https://wa.me/556186047351?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20nos%2015%20anos%20da%20Lara." target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    <a class="area" id="btn-confirmar" href="#" aria-label="Confirmar presença"></a>
     <a class="area" id="btn-presentes" href="#" aria-label="Sugestões de presentes"></a>
   </section>
 
@@ -89,6 +89,21 @@
   <section class="camada visivel ativa" id="envelope" aria-label="Envelope Lara 15 anos">
     <img src="envelope.jpg?v=1" alt="Envelope Hollywood da Lara, 15 anos. Toque para abrir.">
     <button id="lacre" type="button" aria-label="Apertar no lacre para abrir o convite"></button>
+  </section>
+
+  <!-- confirmação de presença -->
+  <section class="folha" id="folha-confirmar" aria-label="Confirmação de presença">
+    <div class="cartao">
+      <div class="estrela">★</div>
+      <h2>Confirmação de Presença</h2>
+      <p class="texto">Sua presença tornará essa noite ainda mais especial!</p>
+      <p class="texto">Venha celebrar os 15 anos de Lara em uma noite de muito glamour!</p>
+      <div class="reservadas">
+        <p class="texto" style="margin:0"><strong>Confirmar presença até o dia 15/01/2027</strong></p>
+      </div>
+      <a class="botao" href="https://wa.me/556186047351?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20nos%2015%20anos%20da%20Lara." target="_blank" rel="noopener" style="text-decoration:none">Confirmar pelo WhatsApp</a>
+      <button class="botao voltar" type="button" data-fechar>Voltar</button>
+    </div>
   </section>
 
   <!-- presentes -->
@@ -190,6 +205,9 @@
   function abrirFolha(id){
     document.getElementById(id).classList.add('aberta');
   }
+  document.getElementById('btn-confirmar').addEventListener('click', function(e){
+    e.preventDefault(); abrirFolha('folha-confirmar');
+  });
   document.getElementById('btn-presentes').addEventListener('click', function(e){
     e.preventDefault(); abrirFolha('folha-presentes');
   });
