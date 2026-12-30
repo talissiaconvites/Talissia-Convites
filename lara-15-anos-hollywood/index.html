@@ -24,11 +24,17 @@
   .camada img,.camada video{width:100%;height:100%;display:block;object-fit:cover}
   .camada.visivel{opacity:1}
   .camada.ativa{pointer-events:auto}
-  #envelope{z-index:5}
-  #video-envelope{z-index:4}
-  #video-menina{z-index:3}
-  #letreiro{z-index:2}
+  #envelope{z-index:5;transition:none}
+  #video-completo{z-index:4;opacity:1}
   #convite{z-index:1}
+  #toque{position:absolute;left:50%;bottom:5.5%;transform:translateX(-50%);color:#f3d894;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,6.4vw,32px);font-weight:600;letter-spacing:.06em;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.85);pointer-events:none;animation:pulsar 1.8s ease-in-out infinite}
+  @keyframes pulsar{0%,100%{opacity:.82}50%{opacity:1}}
+  #som{position:absolute;right:4%;top:3.2%;z-index:11;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(232,196,124,.9);background:rgba(43,6,13,.82);color:#f3d894;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+  #som.visivel{display:flex}
+  #som svg{width:24px;height:24px;fill:#f3d894}
+  #som .mudo{display:none}
+  #som.silenciado .alto{display:none}
+  #som.silenciado .mudo{display:block}
   #lacre{position:absolute;left:35%;top:47%;width:31%;height:17.5%;border:none;background:transparent;border-radius:50%;cursor:pointer}
   #lacre:active{background:rgba(255,215,140,.18)}
   .area{position:absolute;display:block;border-radius:50%}
@@ -63,31 +69,23 @@
 <main class="palco">
   <!-- 5. convite oficial -->
   <section class="camada" id="convite" aria-label="Convite oficial Lara 15 anos">
-    <img src="convite.jpg?v=1" alt="Lara, você está convidado! 15 anos, 30 de janeiro de 2027, 19h30, Salão VIP.">
+    <img src="convite.jpg?v=3" alt="Lara, você está convidado! 15 anos, 30 de janeiro de 2027, 19h30, Salão VIP.">
     <a class="area" id="btn-local" href="https://maps.app.goo.gl/bPC4eeqq3PPC1dSE9?g_st=ac" target="_blank" rel="noopener" aria-label="Localização da festa"></a>
     <a class="area" id="btn-dress" href="#" aria-label="Dress code"></a>
     <a class="area" id="btn-confirmar" href="#" aria-label="Confirmar presença"></a>
     <a class="area" id="btn-presentes" href="#" aria-label="Sugestões de presentes"></a>
   </section>
 
-  <!-- 4. letreiro -->
-  <section class="camada" id="letreiro" aria-hidden="true">
-    <img src="letreiro.jpg?v=1" alt="">
+  <!-- 2. vídeo completo: envelope abrindo, menina, letreiro e mensagem -->
+  <section class="camada visivel" id="video-completo" aria-hidden="true">
+    <video id="abertura" src="abertura-completa.mp4?v=3" poster="envelope.jpg?v=3" playsinline preload="auto" muted></video>
   </section>
 
-  <!-- 3. menina entrando -->
-  <section class="camada" id="video-menina" aria-hidden="true">
-    <video id="menina" src="menina.mp4?v=1" playsinline preload="auto" muted></video>
-  </section>
-
-  <!-- 2. envelope abrindo -->
-  <section class="camada" id="video-envelope" aria-hidden="true">
-    <video id="abertura" src="abertura-envelope.mp4?v=1" playsinline preload="auto"></video>
-  </section>
-
-  <!-- 1. envelope parado: vídeo só começa ao apertar no lacre -->
+  <!-- 1. envelope parado: primeiro quadro exato do vídeo, mesma posição e altura -->
+  <!-- vídeo e música só começam ao apertar no lacre -->
   <section class="camada visivel ativa" id="envelope" aria-label="Envelope Lara 15 anos">
-    <img src="envelope.jpg?v=1" alt="Envelope Hollywood da Lara, 15 anos. Toque para abrir.">
+    <img src="envelope.jpg?v=3" alt="Envelope Hollywood da Lara, 15 anos. Toque para abrir.">
+    <div id="toque">Toque para abrir</div>
     <button id="lacre" type="button" aria-label="Apertar no lacre para abrir o convite"></button>
   </section>
 
@@ -145,62 +143,60 @@
       <button class="botao voltar" type="button" data-fechar>Voltar ao convite</button>
     </div>
   </section>
+  <button id="som" type="button" aria-label="Ligar ou desligar a música">
+    <svg class="alto" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    <svg class="mudo" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z"/></svg>
+  </button>
+  <audio id="musica" src="musica.mp3?v=3" loop preload="auto"></audio>
 </main>
 
 <script>
   var envelope = document.getElementById('envelope');
   var lacre = document.getElementById('lacre');
-  var camadaEnvelope = document.getElementById('video-envelope');
+  var camadaVideo = document.getElementById('video-completo');
   var abertura = document.getElementById('abertura');
-  var camadaMenina = document.getElementById('video-menina');
-  var menina = document.getElementById('menina');
-  var letreiro = document.getElementById('letreiro');
+  var musica = document.getElementById('musica');
+  var som = document.getElementById('som');
   var convite = document.getElementById('convite');
-  var comecou = false, etapa = 0;
-
-  function mostrar(camada){ camada.classList.add('visivel'); }
-  function esconder(camada){ camada.classList.remove('visivel','ativa'); }
+  var comecou = false, terminou = false;
 
   lacre.addEventListener('click', function(){
     if(comecou) return;
     comecou = true;
-    mostrar(camadaEnvelope);
+    /* vídeo e música começam juntos, no primeiro segundo.
+       A foto inicial é o primeiro quadro exato do vídeo, na mesma
+       posição e altura: ao clicar, só troca foto por vídeo, sem pulo. */
     abertura.currentTime = 0;
-    var p = abertura.play();
-    if(p && p.catch) p.catch(function(){ paraMenina(); });
-    setTimeout(function(){ esconder(envelope); }, 450);
-    /* segurança, caso o evento ended não dispare */
-    setTimeout(paraMenina, 11200);
+    musica.currentTime = 0;
+    var pVideo = abertura.play();
+    var pMusica = musica.play();
+    if(pVideo && pVideo.catch) pVideo.catch(function(){ paraConvite(); });
+    if(pMusica && pMusica.catch) pMusica.catch(function(){});
+    envelope.style.display = 'none';
+    som.classList.add('visivel');
+    setTimeout(paraConvite, 29000); /* segurança */
   });
 
-  function paraMenina(){
-    if(etapa >= 1) return;
-    etapa = 1;
-    mostrar(camadaMenina);
-    menina.currentTime = 0;
-    var p = menina.play();
-    if(p && p.catch) p.catch(function(){ paraLetreiro(); });
-    setTimeout(function(){ esconder(camadaEnvelope); abertura.pause(); }, 950);
-    setTimeout(paraLetreiro, 7200);
-  }
-  abertura.addEventListener('ended', paraMenina);
-
-  function paraLetreiro(){
-    if(etapa >= 2) return;
-    etapa = 2;
-    mostrar(letreiro);
-    setTimeout(function(){ esconder(camadaMenina); menina.pause(); }, 950);
-    setTimeout(paraConvite, 3200);
-  }
-  menina.addEventListener('ended', paraLetreiro);
-
   function paraConvite(){
-    if(etapa >= 3) return;
-    etapa = 3;
-    mostrar(convite);
-    convite.classList.add('ativa');
-    setTimeout(function(){ esconder(letreiro); }, 950);
+    if(terminou) return;
+    terminou = true;
+    convite.classList.add('visivel','ativa');
+    setTimeout(function(){
+      camadaVideo.classList.remove('visivel');
+      abertura.pause();
+    }, 950);
   }
+  abertura.addEventListener('ended', paraConvite);
+
+  som.addEventListener('click', function(){
+    if(musica.paused){
+      musica.play();
+      som.classList.remove('silenciado');
+    }else{
+      musica.pause();
+      som.classList.add('silenciado');
+    }
+  });
 
   function abrirFolha(id){
     document.getElementById(id).classList.add('aberta');
