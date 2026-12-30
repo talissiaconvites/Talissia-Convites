@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Arthur Francisco — 10 anos</title>
+<meta name="description" content="Venha comemorar comigo essa data tão especial! Dia 06/02/2027, às 19:30h. Toque para abrir.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arthur Francisco — 10 anos">
+<meta property="og:description" content="Venha comemorar comigo essa data tão especial! Dia 06/02/2027, às 19:30h. Toque para abrir.">
+<meta property="og:url" content="https://talissiaconvites.github.io/Talissia-Convites/arthur-francisco-10-anos/">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/arthur-francisco-10-anos/capa.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; overflow:hidden; background:#0d0202;
+    background-image:radial-gradient(ellipse at 50% 30%, #4a0505 0%, #160202 55%, #070101 100%);
+    font-family:Arial, Helvetica, sans-serif; }
+  #palco { position:relative; height:100dvh; width:min(100vw, calc(100dvh * 9 / 16));
+    margin:0 auto; overflow:hidden; background:#160202; box-shadow:0 0 60px rgba(220,20,20,.35); }
+  .tela { position:absolute; inset:0; width:100%; height:100%; }
+  .tela img, .tela video { width:100%; height:100%; object-fit:cover; display:block; }
+  #foto { z-index:3; cursor:pointer; border:0; padding:0; background:none; }
+  #videoTela { z-index:2; display:none; background:#160202; }
+  #convite { z-index:4; opacity:0; pointer-events:none; transition:opacity 1.1s ease; }
+  #convite.mostrar { opacity:1; pointer-events:auto; }
+  .botao-arte { position:absolute; top:75.6%; height:12.2%; z-index:5; border-radius:26px; }
+  #btnLocal { left:13.2%; width:39.2%; }
+  #btnConfirmar { left:52.3%; width:35.4%; }
+  #som { position:absolute; top:2.2%; right:4%; z-index:8; display:none; width:42px; height:42px;
+    border-radius:50%; background:rgba(10,0,0,.55); border:1.5px solid rgba(255,60,60,.8);
+    color:#fff; font-size:19px; cursor:pointer; backdrop-filter:blur(3px); }
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="tela" id="videoTela">
+    <video id="video" src="abertura.mp4?v=1" poster="envelope.jpg?v=1" playsinline preload="auto" muted></video>
+  </div>
+
+  <div class="tela" id="convite">
+    <img src="convite.jpg?v=1" alt="Convite Arthur Francisco, 10 anos, dia 06/02/2027 às 19:30h">
+    <a class="botao-arte" id="btnLocal" aria-label="Localização" target="_blank" rel="noopener"
+       href="https://maps.app.goo.gl/xovXxK6aQcUpQHKMA?g_st=ac"></a>
+    <a class="botao-arte" id="btnConfirmar" aria-label="Confirmação de presença" target="_blank" rel="noopener"
+       href="https://wa.me/553898857372?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20de%2010%20anos%20do%20Arthur%20Francisco%2C%20dia%2006%2F02%2F2027%20%C3%A0s%2019%3A30h."></a>
+  </div>
+
+  <button class="tela" id="foto" aria-label="Toque para abrir o convite">
+    <img src="envelope.jpg?v=1" alt="Envelope do Flamengo — toque para abrir">
+  </button>
+
+  <button id="som" aria-label="Ligar ou desligar o som">🔊</button>
+  <audio id="musica" src="musica.mp3?v=1" loop preload="auto"></audio>
+</div>
+
+<script>
+  const foto = document.getElementById('foto');
+  const videoTela = document.getElementById('videoTela');
+  const video = document.getElementById('video');
+  const convite = document.getElementById('convite');
+  const musica = document.getElementById('musica');
+  const som = document.getElementById('som');
+  let comecou = false, aberto = false, mutado = false;
+
+  function mostrarConvite() {
+    if (aberto) return;
+    aberto = true;
+    // o convite oficial entra dissolvendo de dentro da fumaça vermelha
+    convite.classList.add('mostrar');
+    setTimeout(() => { video.pause(); videoTela.style.display = 'none'; }, 1300);
+  }
+
+  function comecar() {
+    if (comecou) return;
+    comecou = true;
+    foto.style.display = 'none';
+    videoTela.style.display = 'block';
+    som.style.display = 'block';
+    // vídeo e música começam juntos, no clique
+    musica.volume = 0.95;
+    musica.play().catch(() => {});
+    video.play().catch(() => { mostrarConvite(); });
+  }
+  foto.addEventListener('click', comecar);
+
+  video.addEventListener('timeupdate', () => {
+    if (video.duration && video.currentTime >= video.duration - 0.75) mostrarConvite();
+  });
+  video.addEventListener('ended', mostrarConvite);
+  video.addEventListener('error', mostrarConvite);
+
+  som.addEventListener('click', (e) => {
+    e.stopPropagation();
+    mutado = !mutado;
+    musica.muted = mutado;
+    som.textContent = mutado ? '🔇' : '🔊';
+  });
+</script>
+</body>
+</html>
