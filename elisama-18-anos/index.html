@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe9e0">
+<title>Elisama — 18 Anos</title>
+<meta name="description" content="Você é meu convidado especial! Sábado, 21 de dezembro, das 18:00 às 21:00. Rua dos Ciprestes, 200, Iparana.">
+<meta property="og:title" content="Elisama — 18 Anos 🌹">
+<meta property="og:description" content="Você é meu convidado especial! Sábado, 21 de dezembro, das 18:00 às 21:00. Rua dos Ciprestes, 200, Iparana.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/elisama-18-anos/capa.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:#efe9e0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .palco{position:relative;width:min(100vw,calc(100dvh * 1080 / 1920));aspect-ratio:1080/1920;max-height:100dvh;overflow:hidden;background:#efe9e0}
+  .camada{position:absolute;inset:0}
+  .camada>img{width:100%;height:100%;display:block;object-fit:cover}
+  #convite{opacity:0;pointer-events:none;transition:opacity .8s ease}
+  #convite.aberto{opacity:1;pointer-events:auto}
+  #envelope{z-index:3;transition:opacity .8s ease}
+  #envelope.aberto{opacity:0;pointer-events:none}
+  #envelope svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #envelope text{
+    font-family:"Great Vibes",cursive;
+    fill:#f6d98a;
+    stroke:rgba(74,4,24,.65);
+    stroke-width:5px;
+    paint-order:stroke;
+    filter:drop-shadow(0 3px 8px rgba(40,0,14,.65));
+    animation:pulsar 2.2s ease-in-out infinite;
+  }
+  @keyframes pulsar{0%,100%{opacity:1}50%{opacity:.72}}
+  #abrir{
+    position:absolute;left:9.4%;top:32.9%;width:81.4%;height:32.4%;
+    background:transparent;border:0;cursor:pointer;padding:0;
+  }
+  #abrir:focus-visible{outline:3px solid #c9971c;outline-offset:-6px;border-radius:8px}
+</style>
+</head>
+<body>
+  <main class="palco">
+    <section class="camada" id="convite" aria-label="Convite Elisama 18 anos">
+      <img src="convite.jpg" alt="Convite Elisama 18 anos. Sábado, 21 de dezembro, das 18:00 às 21:00. Rua dos Ciprestes, 200, Iparana.">
+    </section>
+
+    <section class="camada" id="envelope" aria-label="Envelope do convite">
+      <img src="envelope.jpg" alt="Envelope bordô com lacre dourado de coração e rosas vermelhas com folhas douradas">
+      <svg viewBox="0 0 1080 1920" aria-hidden="true">
+        <defs>
+          <path id="volta-lacre" d="M 400,1028 A 140,140 0 0 1 680,1028"></path>
+        </defs>
+        <text font-size="76">
+          <textPath href="#volta-lacre" startOffset="50%" text-anchor="middle">Toque para abrir</textPath>
+        </text>
+      </svg>
+      <button id="abrir" type="button" aria-label="Toque para abrir o convite"></button>
+    </section>
+  </main>
+<script>
+  var envelope=document.getElementById('envelope');
+  var convite=document.getElementById('convite');
+  document.getElementById('abrir').addEventListener('click',function(){
+    envelope.classList.add('aberto');
+    convite.classList.add('aberto');
+  });
+</script>
+</body>
+</html>
