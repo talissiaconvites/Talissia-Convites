@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laís — 15 anos</title>
+<meta name="description" content="Você foi convidado(a) para comemorar os 15 anos da Laís — 31/01/2027 às 10:00, Sítio Amanhecer. Toque para abrir!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laís — 15 anos">
+<meta property="og:description" content="Você foi convidado(a) para comemorar os 15 anos da Laís — 31/01/2027 às 10:00, Sítio Amanhecer. Toque para abrir!">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/lais-15-anos/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#dceef4;font-family:Georgia,'Times New Roman',serif}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{position:relative;width:min(100vw,calc(100dvh*9/16));aspect-ratio:9/16;max-height:100dvh;background:#f3eee6;overflow:hidden}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#envelope{cursor:pointer;border:0;padding:0;background:none;z-index:5}
+#envelope img{width:100%;height:100%;object-fit:cover;display:block}
+video.layer{display:none;background:#f3eee6}
+#conviteVideo{z-index:2}
+#botoes{position:absolute;inset:0;z-index:6;display:none}
+.btn{position:absolute;top:74.6%;width:22.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;display:block}
+.btn:focus-visible{outline:3px solid #123a7a;outline-offset:2px}
+#btnLocal{left:27%}#btnConfirmar{left:50%}#btnPresentes{left:73%}
+#som{position:absolute;top:14px;right:14px;z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid rgba(18,58,122,.35);background:rgba(255,255,255,.75);color:#123a7a;font-size:18px;cursor:pointer;display:none}
+#presentes{position:absolute;inset:0;z-index:10;display:none;background:linear-gradient(180deg,#cfeaf3,#e8f6fa);color:#123a7a;overflow-y:auto;padding:7% 8%}
+#presentes h2{font-size:clamp(26px,7vw,40px);font-style:italic;font-weight:600;text-align:center;margin-bottom:6%}
+#presentes ul{list-style:none;font-size:clamp(17px,4.6vw,24px);line-height:1.55;text-align:center}
+#presentes li{margin:.45em 0}
+.pix{margin:7% auto 0;text-align:center;background:rgba(255,255,255,.65);border:1px solid rgba(18,58,122,.25);border-radius:18px;padding:5%}
+.pix .chave{font-size:clamp(18px,5vw,26px);letter-spacing:.04em;margin:.3em 0 .6em;word-break:break-all}
+.pix button,.voltar{background:#123a7a;color:#fff;border:0;border-radius:999px;padding:.65em 1.5em;font-family:inherit;font-size:clamp(16px,4.4vw,21px);cursor:pointer}
+.obs{margin-top:7%;text-align:center;font-size:clamp(15px,4.2vw,20px);line-height:1.55}
+.voltar{display:block;margin:7% auto 2%}
+</style>
+</head>
+<body>
+<main class="stage">
+  <video id="conviteVideo" class="layer" src="convite.mp4" poster="convite.jpg" loop muted playsinline preload="auto"></video>
+  <video id="aberturaVideo" class="layer" src="abertura.mp4" muted playsinline preload="auto"></video>
+  <button id="envelope" aria-label="Toque para abrir o convite"><img src="envelope.jpg" alt="Envelope do convite da Laís — toque para abrir"></button>
+
+  <nav id="botoes" aria-label="Ações do convite">
+    <a class="btn" id="btnLocal" href="https://maps.app.goo.gl/BH9TM6gvbAM9BgP27?g_st=ac" target="_blank" rel="noopener" aria-label="Localização"></a>
+    <a class="btn" id="btnConfirmar" href="https://wa.me/5561996894047?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20nos%2015%20anos%20da%20La%C3%ADs%2C%20dia%2031%2F01%2F2027%20%C3%A0s%2010%3A00%20no%20S%C3%ADtio%20Amanhecer.%20%F0%9F%92%99" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    <button class="btn" id="btnPresentes" aria-label="Sugestões de presente"></button>
+  </nav>
+
+  <button id="som" aria-label="Ligar ou desligar a música">♪</button>
+
+  <section id="presentes" aria-label="Sugestões de presente">
+    <h2>Sugestões de Presente</h2>
+    <ul>
+      <li>Joia de prata</li>
+      <li>Perfumes ou body splash adocicados</li>
+      <li>Roupas — blusas P, calça M ou 38</li>
+      <li>Calçados 36</li>
+    </ul>
+    <div class="pix">
+      <div>Pix</div>
+      <div class="chave">06864169103</div>
+      <button id="copiarPix" type="button">Copiar Pix</button>
+    </div>
+    <p class="obs">Uma observação com carinho: a aniversariante não gosta de chocolate, então pedimos, por gentileza, que evitem presentear com chocolates. Agradecemos muito pela compreensão e pelo carinho! 💕</p>
+    <button class="voltar" id="voltar" type="button">Voltar</button>
+  </section>
+  <audio id="musica" src="musica.mp3" preload="auto" loop></audio>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const abertura=document.getElementById('aberturaVideo');
+const convite=document.getElementById('conviteVideo');
+const botoes=document.getElementById('botoes');
+const musica=document.getElementById('musica');
+const som=document.getElementById('som');
+let abriu=false;
+function mostrarConvite(){
+  abertura.style.display='none';
+  convite.style.display='block';
+  botoes.style.display='block';
+  convite.play().catch(()=>{});
+}
+envelope.addEventListener('click',()=>{
+  if(abriu)return; abriu=true;
+  envelope.style.display='none';
+  som.style.display='block';
+  musica.currentTime=0;
+  musica.play().catch(()=>{});
+  abertura.style.display='block';
+  abertura.currentTime=0;
+  const p=abertura.play();
+  if(p)p.catch(mostrarConvite);
+});
+abertura.addEventListener('ended',mostrarConvite);
+abertura.addEventListener('error',mostrarConvite);
+som.addEventListener('click',()=>{
+  musica.muted=!musica.muted;
+  som.textContent=musica.muted?'✕':'♪';
+});
+const presentes=document.getElementById('presentes');
+document.getElementById('btnPresentes').addEventListener('click',()=>{presentes.style.display='block';});
+document.getElementById('voltar').addEventListener('click',()=>{presentes.style.display='none';});
+document.getElementById('copiarPix').addEventListener('click',async(e)=>{
+  const btn=e.currentTarget;
+  try{await navigator.clipboard.writeText('06864169103');btn.textContent='Pix copiado!';}
+  catch(_){
+    const ta=document.createElement('textarea');ta.value='06864169103';document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');ta.remove();btn.textContent='Pix copiado!';
+  }
+  setTimeout(()=>{btn.textContent='Copiar Pix';},2500);
+});
+</script>
+</body>
+</html>
