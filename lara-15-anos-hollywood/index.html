@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0208">
+<title>Lara — 15 Anos</title>
+<meta name="description" content="Você está convidado! 30 de janeiro de 2027, às 19h30, Salão VIP. Toque no lacre para abrir o convite.">
+<meta property="og:title" content="Lara — 15 Anos ✨">
+<meta property="og:description" content="Você está convidado! 30 de janeiro de 2027, às 19h30, Salão VIP. Toque no lacre para abrir o convite.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/lara-15-anos-hollywood/capa.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:#160104;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"Montserrat",system-ui,sans-serif}
+  .palco{position:relative;width:min(100vw,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:100dvh;overflow:hidden;background:#2a0208;box-shadow:0 0 50px rgba(0,0,0,.7)}
+  .camada{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .9s ease}
+  .camada img,.camada video{width:100%;height:100%;display:block;object-fit:cover}
+  .camada.visivel{opacity:1}
+  .camada.ativa{pointer-events:auto}
+  #envelope{z-index:5}
+  #video-envelope{z-index:4}
+  #video-menina{z-index:3}
+  #letreiro{z-index:2}
+  #convite{z-index:1}
+  #lacre{position:absolute;left:35%;top:47%;width:31%;height:17.5%;border:none;background:transparent;border-radius:50%;cursor:pointer}
+  #lacre:active{background:rgba(255,215,140,.18)}
+  .area{position:absolute;display:block;border-radius:50%}
+  .area:active{background:rgba(255,235,190,.22)}
+  #btn-local{left:4.6%;top:67.8%;width:23.4%;height:13.2%}
+  #btn-dress{left:28.8%;top:68%;width:22.3%;height:13%}
+  #btn-confirmar{left:51.9%;top:68%;width:22.4%;height:13%}
+  #btn-presentes{left:74.9%;top:68%;width:22.3%;height:13%}
+
+  .folha{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:6%;background:rgba(18,0,4,.62);opacity:0;pointer-events:none;transition:opacity .45s ease}
+  .folha.aberta{opacity:1;pointer-events:auto}
+  .cartao{width:100%;max-height:94%;overflow:auto;text-align:center;color:#f7ead2;background:linear-gradient(180deg,#2b060d,#17030a);border:2px solid #c9a45c;border-radius:30px;padding:7% 7% 6%;box-shadow:0 22px 50px rgba(0,0,0,.65),inset 0 0 0 5px rgba(201,164,92,.14);transform:translateY(16px) scale(.97);transition:transform .45s ease}
+  .folha.aberta .cartao{transform:none}
+  .cartao .estrela{color:#e8c47c;font-size:26px;line-height:1}
+  .cartao h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,9vw,44px);font-weight:700;color:#e8c47c;line-height:1.05;margin:.12em 0 .25em}
+  .cartao .sub{font-size:clamp(14px,4vw,17px);color:#e9d7b8;margin-bottom:1.1em;line-height:1.45}
+  .lista{list-style:none;text-align:left;margin:0 auto 1.1em;max-width:320px}
+  .lista li{font-size:clamp(16px,4.6vw,20px);font-weight:500;padding:.52em .2em;border-bottom:1px solid rgba(201,164,92,.28);display:flex;justify-content:space-between;gap:14px}
+  .lista li span:last-child{font-weight:700;color:#e8c47c;text-align:right}
+  .pix-caixa{border:1.5px dashed rgba(232,196,124,.75);border-radius:18px;padding:14px 12px;margin:0 auto 16px;max-width:340px;background:rgba(255,235,200,.05)}
+  .pix-caixa small{display:block;letter-spacing:.22em;font-size:11px;font-weight:700;color:#c9a45c;margin-bottom:5px}
+  .pix-caixa strong{font-size:clamp(15px,4.3vw,19px);word-break:break-all;color:#fff3da}
+  .botao{display:inline-block;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:clamp(15px,4.4vw,18px);padding:.72em 1.5em;border-radius:999px;color:#2a0a05;background:linear-gradient(180deg,#f3d894,#c9a45c);box-shadow:0 8px 22px rgba(0,0,0,.45);margin:2px 4px}
+  .botao.voltar{background:transparent;color:#e8c47c;border:1.5px solid rgba(232,196,124,.8);box-shadow:none}
+  .cartao p.texto{font-size:clamp(15px,4.4vw,19px);line-height:1.55;margin-bottom:1em;color:#f3e6cc}
+  .cartao h3{font-family:"Cormorant Garamond",serif;font-size:clamp(24px,7vw,32px);color:#e8c47c;margin:.55em 0 .18em}
+  .reservadas{border:1.5px solid rgba(232,196,124,.65);border-radius:18px;padding:13px;margin:16px auto 18px;background:rgba(122,10,28,.28)}
+  .reservadas strong{color:#ffd98f}
+</style>
+</head>
+<body>
+<main class="palco">
+  <!-- 5. convite oficial -->
+  <section class="camada" id="convite" aria-label="Convite oficial Lara 15 anos">
+    <img src="convite.jpg?v=1" alt="Lara, você está convidado! 15 anos, 30 de janeiro de 2027, 19h30, Salão VIP.">
+    <a class="area" id="btn-local" href="https://maps.app.goo.gl/bPC4eeqq3PPC1dSE9?g_st=ac" target="_blank" rel="noopener" aria-label="Localização da festa"></a>
+    <a class="area" id="btn-dress" href="#" aria-label="Dress code"></a>
+    <a class="area" id="btn-confirmar" href="https://wa.me/556186047351?text=Ol%C3%A1!%20Quero%20confirmar%20minha%20presen%C3%A7a%20nos%2015%20anos%20da%20Lara." target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp"></a>
+    <a class="area" id="btn-presentes" href="#" aria-label="Sugestões de presentes"></a>
+  </section>
+
+  <!-- 4. letreiro -->
+  <section class="camada" id="letreiro" aria-hidden="true">
+    <img src="letreiro.jpg?v=1" alt="">
+  </section>
+
+  <!-- 3. menina entrando -->
+  <section class="camada" id="video-menina" aria-hidden="true">
+    <video id="menina" src="menina.mp4?v=1" playsinline preload="auto" muted></video>
+  </section>
+
+  <!-- 2. envelope abrindo -->
+  <section class="camada" id="video-envelope" aria-hidden="true">
+    <video id="abertura" src="abertura-envelope.mp4?v=1" playsinline preload="auto"></video>
+  </section>
+
+  <!-- 1. envelope parado: vídeo só começa ao apertar no lacre -->
+  <section class="camada visivel ativa" id="envelope" aria-label="Envelope Lara 15 anos">
+    <img src="envelope.jpg?v=1" alt="Envelope Hollywood da Lara, 15 anos. Toque para abrir.">
+    <button id="lacre" type="button" aria-label="Apertar no lacre para abrir o convite"></button>
+  </section>
+
+  <!-- presentes -->
+  <section class="folha" id="folha-presentes" aria-label="Sugestões de presentes">
+    <div class="cartao">
+      <div class="estrela">★</div>
+      <h2>Sugestões de Presentes</h2>
+      <p class="sub">Para ajudar na escolha do presente da Lara</p>
+      <ul class="lista">
+        <li><span>Calçado</span><span>tamanho 37</span></li>
+        <li><span>Roupa</span><span>36 · P</span></li>
+        <li><span>Maquiagem</span><span>ela gosta</span></li>
+        <li><span>Artigos de papelaria</span><span></span></li>
+        <li><span>Jóias</span><span></span></li>
+        <li><span>Bolsa</span><span></span></li>
+      </ul>
+      <div class="pix-caixa">
+        <small>PIX</small>
+        <strong id="chave-pix">anailecn@gmail.com</strong>
+      </div>
+      <button class="botao" id="copiar-pix" type="button">Copiar Pix</button>
+      <button class="botao voltar" type="button" data-fechar>Voltar</button>
+    </div>
+  </section>
+
+  <!-- dress code -->
+  <section class="folha" id="folha-dress" aria-label="Dress code">
+    <div class="cartao">
+      <div class="estrela">★</div>
+      <h2>Dress Code</h2>
+      <p class="texto"><strong>Traje para a grande noite</strong><br>Queremos todos impecáveis para celebrar esse momento especial!</p>
+      <h3>Mulheres</h3>
+      <p class="texto">Vestido longo ou midi fino elegante</p>
+      <h3>Homens</h3>
+      <p class="texto">Camisa e calça social, blazer<br>(gravata opcional)</p>
+      <div class="reservadas">
+        <p class="texto" style="margin:0"><strong>Cores reservadas:</strong><br>pedimos a gentileza de não usar vermelho nem dourado.</p>
+      </div>
+      <button class="botao voltar" type="button" data-fechar>Voltar ao convite</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  var envelope = document.getElementById('envelope');
+  var lacre = document.getElementById('lacre');
+  var camadaEnvelope = document.getElementById('video-envelope');
+  var abertura = document.getElementById('abertura');
+  var camadaMenina = document.getElementById('video-menina');
+  var menina = document.getElementById('menina');
+  var letreiro = document.getElementById('letreiro');
+  var convite = document.getElementById('convite');
+  var comecou = false, etapa = 0;
+
+  function mostrar(camada){ camada.classList.add('visivel'); }
+  function esconder(camada){ camada.classList.remove('visivel','ativa'); }
+
+  lacre.addEventListener('click', function(){
+    if(comecou) return;
+    comecou = true;
+    mostrar(camadaEnvelope);
+    abertura.currentTime = 0;
+    var p = abertura.play();
+    if(p && p.catch) p.catch(function(){ paraMenina(); });
+    setTimeout(function(){ esconder(envelope); }, 450);
+    /* segurança, caso o evento ended não dispare */
+    setTimeout(paraMenina, 11200);
+  });
+
+  function paraMenina(){
+    if(etapa >= 1) return;
+    etapa = 1;
+    mostrar(camadaMenina);
+    menina.currentTime = 0;
+    var p = menina.play();
+    if(p && p.catch) p.catch(function(){ paraLetreiro(); });
+    setTimeout(function(){ esconder(camadaEnvelope); abertura.pause(); }, 950);
+    setTimeout(paraLetreiro, 7200);
+  }
+  abertura.addEventListener('ended', paraMenina);
+
+  function paraLetreiro(){
+    if(etapa >= 2) return;
+    etapa = 2;
+    mostrar(letreiro);
+    setTimeout(function(){ esconder(camadaMenina); menina.pause(); }, 950);
+    setTimeout(paraConvite, 3200);
+  }
+  menina.addEventListener('ended', paraLetreiro);
+
+  function paraConvite(){
+    if(etapa >= 3) return;
+    etapa = 3;
+    mostrar(convite);
+    convite.classList.add('ativa');
+    setTimeout(function(){ esconder(letreiro); }, 950);
+  }
+
+  function abrirFolha(id){
+    document.getElementById(id).classList.add('aberta');
+  }
+  document.getElementById('btn-presentes').addEventListener('click', function(e){
+    e.preventDefault(); abrirFolha('folha-presentes');
+  });
+  document.getElementById('btn-dress').addEventListener('click', function(e){
+    e.preventDefault(); abrirFolha('folha-dress');
+  });
+  document.querySelectorAll('[data-fechar]').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.closest('.folha').classList.remove('aberta');
+    });
+  });
+  document.querySelectorAll('.folha').forEach(function(f){
+    f.addEventListener('click', function(e){
+      if(e.target === f) f.classList.remove('aberta');
+    });
+  });
+
+  var btnPix = document.getElementById('copiar-pix');
+  btnPix.addEventListener('click', function(){
+    var chave = document.getElementById('chave-pix').textContent.trim();
+    function feito(){
+      btnPix.textContent = 'Pix copiado!';
+      setTimeout(function(){ btnPix.textContent = 'Copiar Pix'; }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(chave).then(feito).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = chave;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); feito(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+</script>
+</body>
+</html>
