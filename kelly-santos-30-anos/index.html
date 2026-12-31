@@ -9,7 +9,7 @@
 <meta property="og:title" content="Kelly Santos — 30 Anos 💜">
 <meta property="og:description" content="E você faz parte dessa história! 30/01/2027 às 19:30.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/kelly-santos-30-anos/capa.jpg?v=1">
+<meta property="og:image" content="https://talissiaconvites.github.io/Talissia-Convites/kelly-santos-30-anos/capa.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preload" as="image" href="convite.jpg">
@@ -43,20 +43,32 @@
     background:transparent;border:0;cursor:pointer;padding:0;
   }
   #abrir:focus-visible{outline:3px solid #ffe9b8;outline-offset:-6px}
+  #localizacao{
+    position:absolute;left:27.8%;top:76.9%;width:43.2%;height:6.5%;
+    display:block;border-radius:999px;pointer-events:none;
+  }
+  #convite.aberto #localizacao{pointer-events:auto}
+  #localizacao:focus-visible{outline:3px solid #ffe9b8;outline-offset:3px}
 </style>
 </head>
 <body>
   <main class="palco">
     <section class="camada" id="convite" aria-label="Convite Kelly Santos 30 anos">
       <img src="convite.jpg" alt="Convite Kelly Santos 30 anos. Data: 30/01/2027. Hora: 19:30. E você faz parte dessa história!">
+      <a id="localizacao" href="https://maps.app.goo.gl/crVEASEMktFkhyjw8?g_st=ac" target="_blank" rel="noopener" aria-label="Localização da festa no Google Maps"></a>
     </section>
 
     <section class="camada" id="envelope" aria-label="Envelope do convite">
       <img src="envelope.jpg" alt="Envelope lilás com lacre dourado com a letra K">
       <svg viewBox="0 0 941 1672" aria-hidden="true">
-        <text x="470" y="1122" font-size="84" text-anchor="middle">Clique para abrir</text>
+        <defs>
+          <path id="volta-lacre" d="M 285,848 A 185,185 0 0 1 655,848"></path>
+        </defs>
+        <text font-size="72">
+          <textPath href="#volta-lacre" startOffset="50%" text-anchor="middle">Toque para abrir</textPath>
+        </text>
       </svg>
-      <button id="abrir" type="button" aria-label="Clique para abrir o convite"></button>
+      <button id="abrir" type="button" aria-label="Toque para abrir o convite"></button>
     </section>
   </main>
 <script>
