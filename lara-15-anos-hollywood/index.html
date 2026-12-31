@@ -24,7 +24,10 @@
   .camada img,.camada video{width:100%;height:100%;display:block;object-fit:cover}
   .camada.visivel{opacity:1}
   .camada.ativa{pointer-events:auto}
-  #envelope{z-index:5;transition:none}
+  #envelope{z-index:5;transition:opacity .6s ease}
+  #envelope.sumindo{opacity:0;pointer-events:none}
+  #letreiro{z-index:3}
+  #mensagem{z-index:2}
   #video-completo{z-index:4}
   #video-completo.saindo{opacity:0;pointer-events:none}
   #convite{z-index:1}
@@ -36,14 +39,14 @@
   #som .mudo{display:none}
   #som.silenciado .alto{display:none}
   #som.silenciado .mudo{display:block}
-  #lacre{position:absolute;left:35%;top:47%;width:31%;height:17.5%;border:none;background:transparent;border-radius:50%;cursor:pointer}
+  #lacre{position:absolute;left:36%;top:55%;width:28%;height:17%;border:none;background:transparent;border-radius:50%;cursor:pointer}
   #lacre:active{background:rgba(255,215,140,.18)}
   .area{position:absolute;display:block;border-radius:50%}
   .area:active{background:rgba(255,235,190,.22)}
-  #btn-local{left:4.6%;top:67.8%;width:23.4%;height:13.2%}
-  #btn-dress{left:28.8%;top:68%;width:22.3%;height:13%}
-  #btn-confirmar{left:51.9%;top:68%;width:22.4%;height:13%}
-  #btn-presentes{left:74.9%;top:68%;width:22.3%;height:13%}
+  #btn-local{left:6.2%;top:68.4%;width:21.6%;height:12.2%}
+  #btn-dress{left:28.2%;top:68.4%;width:21.6%;height:12.2%}
+  #btn-confirmar{left:50.2%;top:68.4%;width:21.6%;height:12.2%}
+  #btn-presentes{left:72.2%;top:68.4%;width:21.6%;height:12.2%}
 
   .folha{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:6%;background:rgba(18,0,4,.62);opacity:0;pointer-events:none;transition:opacity .45s ease}
   .folha.aberta{opacity:1;pointer-events:auto}
@@ -70,22 +73,32 @@
 <main class="palco">
   <!-- 5. convite oficial -->
   <section class="camada" id="convite" aria-label="Convite oficial Lara 15 anos">
-    <img src="convite.jpg?v=3" alt="Lara, você está convidado! 15 anos, 30 de janeiro de 2027, 19h30, Salão VIP.">
-    <a class="area" id="btn-local" href="https://maps.app.goo.gl/bPC4eeqq3PPC1dSE9?g_st=ac" target="_blank" rel="noopener" aria-label="Localização da festa"></a>
+    <img src="convite-novo.jpg?v=8" alt="Lara 15 anos. Você é o nosso convidado! 30 de janeiro de 2027, 19h30, Salão VIP.">
+    <a class="area" id="btn-local" href="https://maps.app.goo.gl/SnUDdDXst2MHfS9L9?g_st=aw" target="_blank" rel="noopener" aria-label="Localização da festa"></a>
     <a class="area" id="btn-dress" href="#" aria-label="Dress code"></a>
     <a class="area" id="btn-confirmar" href="#" aria-label="Confirmar presença"></a>
     <a class="area" id="btn-presentes" href="#" aria-label="Sugestões de presentes"></a>
   </section>
 
-  <!-- 2. vídeo completo: envelope abrindo, menina, letreiro e mensagem -->
-  <section class="camada visivel" id="video-completo" aria-hidden="true">
-    <video id="abertura" src="abertura-completa.mp4?v=3" poster="envelope.jpg?v=3" playsinline preload="auto" muted></video>
+  <!-- 4. página de mensagem -->
+  <section class="camada" id="mensagem" aria-hidden="true">
+    <img src="mensagem-nova.jpg?v=8" alt="Uma noite especial merece pessoas especiais! Com muita alegria, quero convidar você para celebrar comigo um dos momentos mais importantes da minha vida, meus 15 anos!">
   </section>
 
-  <!-- 1. envelope parado: primeiro quadro exato do vídeo, mesma posição e altura -->
+  <!-- 3. letreiro do meio -->
+  <section class="camada" id="letreiro" aria-hidden="true">
+    <img src="letreiro-novo.jpg?v=8" alt="Lara, 15 anos.">
+  </section>
+
+  <!-- 2. vídeo de abertura: envelope abrindo e menina entrando -->
+  <section class="camada visivel" id="video-completo" aria-hidden="true">
+    <video id="abertura" src="abertura-nova.mp4?v=8" poster="envelope-novo.jpg?v=8" playsinline preload="auto" muted></video>
+  </section>
+
+  <!-- 1. envelope novo parado -->
   <!-- vídeo e música só começam ao apertar no lacre -->
   <section class="camada visivel ativa" id="envelope" aria-label="Envelope Lara 15 anos">
-    <img src="envelope.jpg?v=3" alt="Envelope Hollywood da Lara, 15 anos. Toque para abrir.">
+    <img src="envelope-novo.jpg?v=8" alt="Envelope Hollywood da Lara, 15 anos. Toque para abrir.">
     <div id="toque">Toque para abrir</div>
     <button id="lacre" type="button" aria-label="Apertar no lacre para abrir o convite"></button>
   </section>
@@ -159,6 +172,8 @@
   var musica = document.getElementById('musica');
   var som = document.getElementById('som');
   var convite = document.getElementById('convite');
+  var letreiro = document.getElementById('letreiro');
+  var mensagem = document.getElementById('mensagem');
   var comecou = false, terminou = false;
 
   lacre.addEventListener('click', function(){
@@ -171,25 +186,51 @@
     musica.currentTime = 0;
     var pVideo = abertura.play();
     var pMusica = musica.play();
-    if(pVideo && pVideo.catch) pVideo.catch(function(){ paraConvite(); });
+    if(pVideo && pVideo.catch) pVideo.catch(function(){ paraLetreiro(); });
     if(pMusica && pMusica.catch) pMusica.catch(function(){});
-    envelope.style.display = 'none';
+    envelope.classList.add('sumindo');
+    setTimeout(function(){ envelope.style.display = 'none'; }, 700);
     som.classList.add('visivel');
-    setTimeout(paraConvite, 29000); /* segurança */
+    setTimeout(paraConvite, 23000); /* segurança */
   });
 
-  function paraConvite(){
-    if(terminou) return;
-    terminou = true;
-    convite.classList.add('visivel','ativa');
+  var etapa = 0;
+  function paraLetreiro(){
+    if(etapa >= 1 || terminou) return;
+    etapa = 1;
+    letreiro.classList.add('visivel');
     camadaVideo.classList.add('saindo');
     camadaVideo.classList.remove('visivel');
     setTimeout(function(){
       camadaVideo.style.display = 'none';
       abertura.pause();
     }, 1000);
+    setTimeout(paraMensagem, 3200);
   }
-  abertura.addEventListener('ended', paraConvite);
+  function paraMensagem(){
+    if(etapa >= 2 || terminou) return;
+    etapa = 2;
+    mensagem.classList.add('visivel');
+    letreiro.classList.remove('visivel');
+    setTimeout(function(){ letreiro.style.display = 'none'; }, 1000);
+    setTimeout(paraConvite, 4200);
+  }
+  function paraConvite(){
+    if(terminou) return;
+    terminou = true;
+    convite.classList.add('visivel','ativa');
+    camadaVideo.classList.add('saindo');
+    camadaVideo.classList.remove('visivel');
+    letreiro.classList.remove('visivel');
+    mensagem.classList.remove('visivel');
+    setTimeout(function(){
+      camadaVideo.style.display = 'none';
+      letreiro.style.display = 'none';
+      mensagem.style.display = 'none';
+      abertura.pause();
+    }, 1000);
+  }
+  abertura.addEventListener('ended', paraLetreiro);
 
   som.addEventListener('click', function(){
     if(musica.paused){
